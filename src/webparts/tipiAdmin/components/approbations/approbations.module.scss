@@ -1,0 +1,65 @@
+@use '../../theme/mixins' as *;
+
+// Barre d'actions groupées : toujours affichée (collée en haut en affichage étroit, où la page défile).
+.barre {
+  @include carte;
+  position: sticky;
+  top: -20px; // Compense la marge intérieure de la zone défilante.
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  min-height: 42px;
+  padding: 6px 8px 6px 16px;
+
+  strong { font-size: 14px; font-weight: 600; }
+}
+
+.barreActive {
+  border-color: var(--tipiBleuNuit);
+  background: var(--tipiBleuNuit);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(7, 43, 107, 0.22);
+}
+
+.barreTexte { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+.barreDetail { font-size: 13px; color: #c3d0ea; }
+.barreActions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+
+.barreActive .boutonClair,
+.barreActive .boutonContour {
+  border-color: transparent;
+  &:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+}
+
+.barreActive .boutonClair { background: #fff; color: var(--tipiBleu); &:hover { background: var(--tipiBleuPale); } }
+.barreActive .boutonContour { background: transparent; border-color: rgba(255, 255, 255, 0.5); color: #fff; &:hover { background: rgba(255, 255, 255, 0.12); } }
+
+
+@include contenu-max(720px) { .barre { top: -16px; } }
+
+// Modale
+.modaleTexte { margin: 0 0 16px; color: var(--tipiEncreDouce); }
+
+.bilan {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 8px;
+  padding: 0;
+  list-style: none;
+
+  li { display: flex; gap: 14px; padding: 14px 16px; border-radius: 12px; line-height: 1.45; }
+  strong { font-size: 22px; line-height: 1.1; min-width: 26px; }
+  div { font-weight: 600; min-width: 0; }
+  span { display: block; margin-top: 3px; font-size: 13px; font-weight: 400; color: var(--tipiEncreDouce); }
+}
+
+.bilanBleu { background: var(--tipiBleuPale); color: var(--tipiBleu); }
+.bilanVert { background: var(--tipiVertPale); color: var(--tipiVertTexte); }
+.bilanOrange { background: var(--tipiOrangePale); color: var(--tipiOrangeTexte); }
+
+.boutonRejet.boutonRejet {
+  background: var(--tipiRouge);
+  &:hover { background: var(--tipiRougeTexte); }
+}

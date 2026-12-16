@@ -1,0 +1,193 @@
+@use '../../theme/mixins' as *;
+
+.cadre {
+  @include carte;
+  overflow: hidden;
+}
+
+.defilement { overflow-x: auto; }
+
+// Le tableau occupe la hauteur restante et ses en-têtes restent visibles.
+@container (min-width: 781px) {
+  .cadre {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 auto;
+    min-height: 0;
+
+    .defilement {
+      flex: 0 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: var(--tipiBeige) transparent;
+    }
+
+    th { position: sticky; top: 0; z-index: 3; border-bottom: 0; box-shadow: inset 0 -1px 0 var(--tipiTrait); }
+  }
+}
+
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  color: var(--tipiEncre);
+
+  th, td { text-align: left; vertical-align: middle; }
+
+  th {
+    padding: 11px 12px;
+    background: var(--tipiFond);
+    border-bottom: 1px solid var(--tipiTrait);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--tipiTaupeFonce);
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 12px;
+    border-bottom: 1px solid #efebe3;
+    line-height: 1.4;
+  }
+
+  th:first-child, td:first-child { padding-left: 20px; }
+  th:last-child, td:last-child { padding-right: 16px; }
+  tbody tr:last-child td { border-bottom: 0; }
+}
+
+.ligne {
+  transition: background-color 0.12s ease;
+  &:hover { background: #fbfaf7; }
+}
+
+.cliquable { cursor: pointer; }
+
+.selectionnee {
+  background: var(--tipiBleuPale);
+  box-shadow: inset 3px 0 0 var(--tipiBleu);
+  &:hover { background: #e1e9f8; }
+}
+
+.tri {
+  @include bouton-nu;
+  @include focus-visible;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 4px;
+  font-weight: 600;
+
+  svg { opacity: 0.45; }
+  &:hover { color: var(--tipiBleu); }
+}
+
+.triActif {
+  color: var(--tipiBleu);
+  svg { opacity: 1; }
+}
+
+.titreColonne { display: inline-flex; align-items: center; gap: 4px; }
+
+// Entonnoir de filtre dans l'en-tête de colonne
+.filtre {
+  @include bouton-nu;
+  @include focus-visible(0);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 6px;
+  color: var(--tipiTaupe);
+
+  svg { flex: none; }
+  &:hover { background: var(--tipiBeigePale); color: var(--tipiBleu); }
+}
+
+.filtreActif { background: var(--tipiBleuPale); color: var(--tipiBleu); &:hover { background: var(--tipiBleuPale); } }
+
+.filtreTitre {
+  max-width: 100%;
+  padding: 6px 12px 6px 8px;
+  border: 1px solid var(--tipiTrait);
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  &.filtreActif { background: var(--tipiBleuPale); }
+  span { @include ellipse; }
+}
+
+.filtresLigne { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.filtresEtroits {
+  display: none;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--tipiTrait);
+  background: var(--tipiFond);
+}
+
+// Zone invisible qui précède la fin de la liste et déclenche l'ajout du lot suivant.
+.sentinelle { height: 600px; margin-top: -600px; pointer-events: none; visibility: hidden; }
+
+.caseCochee { width: 44px; }
+.tableau .droite { text-align: right; }
+.tableau .insecable { white-space: nowrap; }
+
+// Largeur intermédiaire : colonnes resserrées et informations redondantes masquées.
+@container (min-width: 781px) and (max-width: 1080px) {
+  .tableau {
+    font-size: 13px;
+    th, td { padding-left: 7px; padding-right: 7px; }
+    th:first-child, td:first-child { padding-left: 14px; }
+    th:last-child, td:last-child { padding-right: 8px; }
+    .secondaire { display: none; }
+  }
+}
+
+// Zone étroite : chaque ligne devient une fiche, sans défilement horizontal.
+@include contenu-max(780px) {
+  .filtresEtroits { display: block; }
+
+  .tableau {
+    display: block;
+
+    thead { display: none; }
+    tbody { display: block; }
+
+    tr {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 16px;
+      padding: 16px;
+      border-bottom: 1px solid var(--tipiTrait);
+    }
+
+    tbody tr:last-child { border-bottom: 0; }
+
+    td, td:first-child, td:last-child {
+      display: block;
+      padding: 0;
+      border: 0;
+      text-align: left;
+    }
+
+    td[data-libelle]::before {
+      content: attr(data-libelle);
+      display: block;
+      margin-bottom: 2px;
+      font-size: 12px;
+      color: var(--tipiEncreDouce);
+    }
+
+    .pleine { grid-column: 1 / -1; }
+    .pleine::before { display: none !important; }
+    .caseCochee { width: auto; }
+    .droite { text-align: left; }
+    .insecable { white-space: normal; }
+  }
+}
+
+@include contenu-max(300px) {
+  .tableau tr { grid-template-columns: minmax(0, 1fr); }
+}

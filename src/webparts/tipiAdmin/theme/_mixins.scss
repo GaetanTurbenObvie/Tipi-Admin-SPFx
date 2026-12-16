@@ -1,0 +1,50 @@
+// Mixins partagés. Les couleurs proviennent du thème (theme/tipiTheme.ts), publiées en variables CSS.
+
+$rayon-carte: 14px;
+
+@mixin carte {
+  background: var(--tipiBlanc);
+  border: 1px solid var(--tipiTrait);
+  border-radius: $rayon-carte;
+}
+
+// Réinitialise un bouton natif, y compris les styles hérités de la page SharePoint.
+@mixin bouton-nu {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+}
+
+@mixin focus-visible($decalage: 2px) {
+  &:focus-visible {
+    outline: 2px solid var(--tipiBleuVif);
+    outline-offset: $decalage;
+  }
+}
+
+@mixin ellipse {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Les largeurs sont celles de la zone de contenu et non de l'écran :
+// la WebPart s'adapte à la colonne SharePoint qui l'accueille.
+@mixin contenu-max($largeur) {
+  @container (max-width: #{$largeur}) {
+    @content;
+  }
+}
+
+@mixin mouvement-reduit {
+  @media (prefers-reduced-motion: reduce) {
+    animation: none !important;
+    transition: none !important;
+  }
+}

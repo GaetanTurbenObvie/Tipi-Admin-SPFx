@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "tipi-admin-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/tipiAdmin/TipiAdminWebPart.js",
+          "manifest": "./src/webparts/tipiAdmin/TipiAdminWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "TipiAdminWebPartStrings": "lib/webparts/tipiAdmin/loc/{locale}.js"
+  }
+}

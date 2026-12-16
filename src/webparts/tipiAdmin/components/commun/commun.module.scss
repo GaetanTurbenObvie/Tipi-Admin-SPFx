@@ -1,0 +1,349 @@
+@use '../../theme/mixins' as *;
+
+// ------------------------------------------------------------ Badges
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    flex: none;
+  }
+}
+
+.orange { background: var(--tipiOrangePale); color: var(--tipiOrangeTexte); }
+.bleu { background: var(--tipiBleuPale); color: var(--tipiBleu); }
+.vert { background: var(--tipiVertPale); color: var(--tipiVertTexte); }
+.rouge { background: var(--tipiRougePale); color: var(--tipiRougeTexte); }
+.taupe { background: var(--tipiBeigePale); color: var(--tipiTaupeFonce); }
+.neutre { background: #eef0f3; color: var(--tipiEncreDouce); }
+
+.mention {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 12px;
+  color: var(--tipiEncreDouce);
+}
+
+// ------------------------------------------------------------ Avatar et identité
+.photo { object-fit: cover; }
+
+.avatar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.identite {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.identiteTexte { min-width: 0; }
+
+.principal {
+  font-weight: 600;
+  color: var(--tipiEncre);
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.secondaire {
+  font-size: 12px;
+  color: var(--tipiEncreDouce);
+  line-height: 1.45;
+}
+
+// ------------------------------------------------------------ Carte
+.carte {
+  @include carte;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px 20px 18px;
+}
+
+.carteEntete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.carteTitre {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--tipiEncre);
+}
+
+.carteSousTitre {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--tipiEncreDouce);
+}
+
+.carteActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+// ------------------------------------------------------------ Carte KPI
+.kpi {
+  @include carte;
+  @include bouton-nu;
+  @include focus-visible;
+  @include mouvement-reduit;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 13px 16px;
+  background: var(--tipiBlanc);
+  border: 1px solid var(--tipiTrait);
+  border-radius: $rayon-carte;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+
+  &:hover {
+    border-color: var(--tipiBeige);
+    box-shadow: 0 6px 18px rgba(28, 36, 52, 0.07);
+  }
+}
+
+.kpiEntete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kpiIcone {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.kpiValeur {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--tipiEncre);
+}
+
+.kpiLibelle { margin-top: 6px; font-size: 13px; font-weight: 600; line-height: 1.35; }
+
+.kpiDetail {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--tipiEncreDouce);
+}
+
+// ------------------------------------------------------------ Jauge d'occupation
+.jauge { min-width: 160px; white-space: nowrap; }
+
+.jaugeTextes {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+  font-size: 12.5px;
+  color: var(--tipiEncreDouce);
+
+  strong { color: var(--tipiEncre); font-size: 13.5px; }
+}
+
+.jaugePiste {
+  height: 7px;
+  border-radius: 4px;
+  background: #ece8df;
+  overflow: hidden;
+}
+
+.jaugeValeur {
+  @include mouvement-reduit;
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.confortable { background: var(--tipiVert); }
+.presqueComplete { background: var(--tipiOrange); }
+.complete { background: var(--tipiRouge); }
+
+.texteConfortable { color: var(--tipiVertTexte); font-weight: 600; }
+.textePresqueComplete { color: var(--tipiOrangeTexte); font-weight: 600; }
+.texteComplete { color: var(--tipiRougeTexte); font-weight: 600; }
+
+.jaugeGrande {
+  .jaugePiste { height: 12px; border-radius: 6px; }
+  .jaugeValeur { border-radius: 6px; }
+}
+
+.jaugeChiffres {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 14px;
+
+  dt { font-size: 12.5px; color: var(--tipiEncreDouce); }
+  dd { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.25; color: var(--tipiEncre); }
+}
+
+// ------------------------------------------------------------ Circuit de validation
+.etapes {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.etape {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--tipiEncreDouce);
+}
+
+.etapePastille {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--tipiBeige);
+  background: var(--tipiBlanc);
+  color: var(--tipiBlanc);
+  box-sizing: border-box;
+
+  svg { width: 13px; height: 13px; }
+}
+
+.etapeFaite {
+  color: var(--tipiVertTexte);
+  .etapePastille { background: var(--tipiVert); border-color: var(--tipiVert); }
+}
+
+.etapeActive {
+  color: var(--tipiBleu);
+  .etapePastille { border-color: var(--tipiBleu); box-shadow: inset 0 0 0 3px var(--tipiBlanc); background: var(--tipiBleu); }
+}
+
+.etapeRejetee {
+  color: var(--tipiRougeTexte);
+  .etapePastille { background: var(--tipiRouge); border-color: var(--tipiRouge); }
+}
+
+.etapeLien {
+  width: 2px;
+  height: 5px;
+  margin: 1px 0 1px 9px;
+  background: var(--tipiBeige);
+}
+
+// ------------------------------------------------------------ Filtres
+// Page de liste : seules les lignes défilent, tout ce qui précède reste fixe.
+.pageListe {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  > * { flex: none; }
+}
+
+.outils { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.outilsDroite { display: flex; flex: 1 1 260px; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; }
+
+.filtreRecherche {
+  flex: 1 1 130px;
+  min-width: 130px;
+  max-width: 380px;
+  input { min-width: 0; width: 100%; text-overflow: ellipsis; }
+}
+
+.valeurListe { @include ellipse; display: block; text-align: left; }
+
+// Contrôle segmenté (onglets compacts)
+.segments {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--tipiBeigePale);
+}
+
+.segment {
+  @include bouton-nu;
+  @include focus-visible(0);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--tipiTaupeFonce);
+
+  &:hover { color: var(--tipiBleu); }
+}
+
+.segmentActif {
+  background: var(--tipiBlanc);
+  color: var(--tipiBleu);
+  box-shadow: 0 1px 3px rgba(28, 36, 52, 0.14);
+}
+
+.compteur {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(138, 123, 96, 0.18);
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+// ------------------------------------------------------------ État vide
+.vide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 44px 24px;
+  text-align: center;
+  color: var(--tipiEncreDouce);
+
+  strong { color: var(--tipiEncre); font-size: 15px; }
+  p { margin: 0 0 8px; max-width: 420px; }
+}

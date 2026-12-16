@@ -1,0 +1,148 @@
+@use '../../theme/mixins' as *;
+
+.page { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+
+// ------------------------------------------------------------ Bibliothèque de modèles
+.modeles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+
+.modele {
+  @include bouton-nu;
+  @include focus-visible;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--tipiTrait);
+  border-radius: 12px;
+  background: var(--tipiBlanc);
+
+  svg { flex: none; color: var(--tipiTaupe); }
+  strong { font-size: 13px; font-weight: 600; line-height: 1.3; }
+  &:hover { border-color: var(--tipiTaupe); }
+}
+
+.modeleActif {
+  border-color: var(--tipiBleu);
+  background: var(--tipiBleuPale);
+  box-shadow: inset 0 0 0 1px var(--tipiBleu);
+  strong, svg { color: var(--tipiBleu); }
+  &:hover { border-color: var(--tipiBleu); }
+}
+
+// ------------------------------------------------------------ Éditeur et aperçu
+.atelier { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+
+.champs { display: grid; gap: 16px; }
+
+.variables { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.variablesTitre { font-size: 13px; color: var(--tipiEncreDouce); margin-right: 4px; }
+
+.variable {
+  @include bouton-nu;
+  @include focus-visible(1px);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--tipiBeigePale);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--tipiTaupeFonce);
+  &:hover { background: var(--tipiBleuPale); color: var(--tipiBleu); }
+}
+
+.titreDestinataires {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  margin-bottom: 4px;
+  span { margin-right: auto; }
+}
+
+.destinataires { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+
+.destinataire {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--tipiTrait);
+  font-size: 12.5px;
+  line-height: 20px;
+}
+
+.retirer {
+  @include bouton-nu;
+  @include focus-visible(0);
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 50%;
+  color: var(--tipiEncreDouce);
+  &:hover { background: var(--tipiRougePale); color: var(--tipiRougeTexte); }
+}
+
+.avertissement { margin: 0; padding: 10px 14px; border-radius: 10px; background: var(--tipiOrangePale); color: var(--tipiOrangeTexte); font-size: 13px; }
+
+.avertissementAction { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+
+.piedEditeur {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--tipiTrait);
+}
+
+.mention { font-size: 13px; color: var(--tipiEncreDouce); }
+
+// ------------------------------------------------------------ Fenêtre d'aperçu
+.message { border: 1px solid var(--tipiTrait); border-radius: 12px; overflow: hidden; }
+
+.enteteMessage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 14px;
+  margin: 0;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--tipiTrait);
+  font-size: 13px;
+
+  dt { color: var(--tipiEncreDouce); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+}
+
+.objet { font-weight: 600; font-size: 14px; }
+.cadre { display: block; width: 100%; border: 0; background: var(--tipiBeigePale); }
+.parcours { display: inline-flex; align-items: center; gap: 2px; font-size: 13px; color: var(--tipiEncreDouce); }
+
+// ------------------------------------------------------------ Derniers envois
+.envois { margin: -6px 0 -8px; padding: 0; list-style: none; }
+
+.envoi {
+  @include bouton-nu;
+  @include focus-visible(0);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 16px;
+  width: calc(100% + 20px);
+  margin: 0 -10px;
+  padding: 10px;
+  border-radius: 10px;
+  &:hover { background: var(--tipiFond); }
+  strong { @include ellipse; font-weight: 600; }
+  span { font-size: 12.5px; color: var(--tipiEncreDouce); }
+}
+
+@include contenu-max(820px) {
+  .modeles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@include contenu-max(900px) {
+  .atelier { grid-template-columns: minmax(0, 1fr); }
+}
+
+@include contenu-max(520px) {
+  .modeles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

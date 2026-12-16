@@ -1,0 +1,153 @@
+@use '../../theme/mixins' as *;
+
+// ------------------------------------------------------------ Jauges par statut
+.jauges {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: space-evenly;
+  gap: 8px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jauge {
+  @include bouton-nu;
+  @include focus-visible(0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 8px 4px;
+  border-radius: 10px;
+  text-align: center;
+
+  &:hover { background: var(--tipiFond); }
+}
+
+.jaugeDessin { position: relative; width: 112px; max-width: 100%; svg { display: block; } }
+.jaugeArc { @include mouvement-reduit; animation: ouvrir 0.9s ease-out; transition: stroke-dasharray 0.45s ease-out; }
+@keyframes ouvrir { from { stroke-dasharray: 0 100; } }
+
+.jaugeIcone {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: center;
+}
+
+.jaugeValeur {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--tipiEncreDouce);
+  font-variant-numeric: tabular-nums;
+  strong { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; color: var(--tipiEncre); }
+}
+
+.jaugeLibelle { font-size: 13px; line-height: 1.35; color: var(--tipiEncre); }
+
+// ------------------------------------------------------------ Courbe mensuelle
+.courbe { position: relative; width: 100%; }
+
+.courbe svg {
+  display: block;
+  overflow: visible;
+  font-size: 12px;
+  outline-offset: 4px;
+
+  text { fill: var(--tipiEncreDouce); font-variant-numeric: tabular-nums; }
+}
+
+// La courbe se trace à l'ouverture et à chaque changement d'année.
+.trace { @include mouvement-reduit; stroke-dasharray: 1; animation: tracer 0.9s ease-out; }
+.aire { @include mouvement-reduit; animation: remplir 0.9s ease-out; }
+
+@keyframes tracer { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes remplir { from { opacity: 0; } to { opacity: 0.1; } }
+
+.series {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--tipiEncreDouce);
+
+  span { display: inline-flex; align-items: center; gap: 8px; }
+  i { width: 18px; height: 3px; border-radius: 2px; }
+}
+
+.infobulle {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--tipiEncre);
+  color: #fff;
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(28, 36, 52, 0.22);
+
+  strong { display: block; margin-bottom: 2px; font-size: 13px; }
+  span { display: flex; align-items: center; gap: 8px; }
+  i { width: 12px; height: 3px; border-radius: 2px; }
+  b { margin-left: auto; padding-left: 14px; font-variant-numeric: tabular-nums; }
+}
+
+.donnees {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+
+  th, td { padding: 5px 8px; text-align: right; border-bottom: 1px solid #efebe3; }
+  th { font-weight: 600; color: var(--tipiTaupeFonce); }
+  th:first-child { text-align: left; }
+}
+
+// ------------------------------------------------------------ Classement
+.classement { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+
+.rang {
+  @include bouton-nu;
+  @include focus-visible(0);
+  display: block;
+  width: 100%;
+  padding: 8px;
+  margin: 0 -8px;
+  width: calc(100% + 16px);
+  border-radius: 8px;
+  &:hover { background: var(--tipiFond); }
+}
+
+.rangTextes {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+  font-size: 13.5px;
+}
+
+.rangTitre { @include ellipse; font-weight: 600; color: var(--tipiEncre); }
+.rangDetail { margin-left: auto; white-space: nowrap; font-size: 12.5px; color: var(--tipiEncreDouce); }
+
+.rangBarre {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tipiEncre);
+
+  i {
+    @include mouvement-reduit;
+    height: 10px;
+    border-radius: 0 4px 4px 0;
+    background: var(--tipiBleuVif);
+    transition: width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}

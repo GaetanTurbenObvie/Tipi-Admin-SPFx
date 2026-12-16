@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "tipi-admin-client-side-solution",
+    "id": "31cb450d-d17c-4038-9c82-cf5d924058e1",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.24.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "tipi-admin description"
+      },
+      "longDescription": {
+        "default": "tipi-admin description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "tipi-admin Feature",
+        "description": "The feature that activates elements of the tipi-admin solution.",
+        "id": "e3712f54-ba7c-49ad-b42b-8a9caa151627",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/tipi-admin.sppkg"
+  }
+}

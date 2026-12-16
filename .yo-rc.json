@@ -1,0 +1,18 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "useGulp": false,
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "24.22.3",
+    "sdksVersions": {},
+    "version": "1.24.2",
+    "libraryName": "tipi-admin",
+    "libraryId": "31cb450d-d17c-4038-9c82-cf5d924058e1",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "tipi-admin",
+    "solutionShortDescription": "tipi-admin description",
+    "skipFeatureDeployment": true,
+    "componentType": "webpart"
+  }
+}

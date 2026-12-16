@@ -1,0 +1,142 @@
+@use '../../theme/mixins' as *;
+
+.page { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+
+// ------------------------------------------------------------ Tableau de bord
+.kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+
+.duo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; }
+.duoEgal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@include contenu-max(860px) {
+  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@include contenu-max(860px) {
+  .duo, .duoEgal { grid-template-columns: minmax(0, 1fr); }
+}
+
+@include contenu-max(520px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
+
+// Listes compactes des cartes du tableau de bord
+.liste { margin: -6px 0 -8px; padding: 0; list-style: none; }
+
+.element {
+  @include bouton-nu;
+  @include focus-visible(0);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: calc(100% + 20px);
+  margin: 0 -10px;
+  padding: 10px;
+  border-radius: 10px;
+  &:hover { background: var(--tipiFond); }
+}
+
+.elementTexte { flex: 1; min-width: 0; }
+.elementTitre { @include ellipse; display: block; font-weight: 600; }
+.elementDetail { @include ellipse; display: block; font-size: 12.5px; color: var(--tipiEncreDouce); }
+.elementJauge { flex: 0 0 176px; }
+
+.date {
+  flex: none;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--tipiBleuPale);
+  color: var(--tipiBleu);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.2;
+
+  strong { font-size: 18px; line-height: 1.1; }
+}
+
+@include contenu-max(480px) {
+  .element { flex-wrap: wrap; }
+  .elementJauge { flex: 1 1 100%; }
+}
+
+// ------------------------------------------------------------ Catalogue en cartes
+// En largeur confortable, les fiches défilent sous les onglets et les filtres.
+@container (min-width: 781px) {
+  .zoneCartes.zoneCartes {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--tipiBeige) transparent;
+  }
+}
+.sentinelle { height: 600px; margin-top: -600px; pointer-events: none; visibility: hidden; }
+
+.catalogue { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+
+.fiche {
+  @include carte;
+  @include mouvement-reduit;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  &:hover { border-color: var(--tipiBeige); box-shadow: 0 8px 22px rgba(28, 36, 52, 0.08); }
+}
+
+.ficheCorps {
+  @include bouton-nu;
+  @include focus-visible(-2px);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 18px 16px;
+  border-radius: 14px;
+
+  h3 { margin: 0 0 2px; font-size: 15.5px; font-weight: 600; line-height: 1.35; }
+}
+
+.ficheMeta { display: grid; gap: 4px; margin-bottom: auto; font-size: 13px; color: var(--tipiEncreDouce);
+  span { display: flex; align-items: center; gap: 8px; }
+  svg { flex: none; color: var(--tipiTaupe); }
+}
+
+.fichePied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px 8px 18px;
+  border-top: 1px solid #efebe3;
+  font-weight: 600;
+}
+
+// ------------------------------------------------------------ Historique
+.typeAction { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font-weight: 600; }
+
+.iconeAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  flex: none;
+}
+
+.session {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 0 7px;
+  border-radius: 5px;
+  background: var(--tipiBeigePale);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--tipiTaupeFonce);
+}
